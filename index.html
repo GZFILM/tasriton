@@ -331,6 +331,8 @@ h1,h2,h3,p{margin:0}
   background:linear-gradient(to right,transparent calc(33.333% - .5px),rgba(255,255,255,.35) calc(33.333% - .5px),rgba(255,255,255,.35) calc(33.333% + .5px),transparent calc(33.333% + .5px),transparent calc(66.666% - .5px),rgba(255,255,255,.35) calc(66.666% - .5px),rgba(255,255,255,.35) calc(66.666% + .5px),transparent calc(66.666% + .5px)),
   linear-gradient(to bottom,transparent calc(33.333% - .5px),rgba(255,255,255,.35) calc(33.333% - .5px),rgba(255,255,255,.35) calc(33.333% + .5px),transparent calc(33.333% + .5px),transparent calc(66.666% - .5px),rgba(255,255,255,.35) calc(66.666% - .5px),rgba(255,255,255,.35) calc(66.666% + .5px),transparent calc(66.666% + .5px))}
 #aud:not(.full) .camfr{display:none}
+.nomic{position:absolute;top:calc(env(safe-area-inset-top,0px) + 52px);left:50%;transform:translateX(-50%);z-index:2;max-width:calc(100% - 24px);
+  background:#D7263D;color:#fff;border-radius:10px;padding:6px 12px;font-size:14px;line-height:1.4;text-align:center}
 #aud.full .slate{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 54px)}
 #aud.full .cambot{bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
 
@@ -389,6 +391,7 @@ h1,h2,h3,p{margin:0}
     <div class="msg" id="audMsg" hidden></div>
     <div class="camtop"><button type="button" class="cambtn" data-act="aud-close">סגור</button><span class="rectime" id="audTime">00:00</span><span style="display:flex;gap:8px"><button type="button" class="cambtn" id="audFull" data-act="aud-full" aria-pressed="false">מסך מלא</button><button type="button" class="cambtn" data-act="aud-flip">החלף מצלמה</button></span></div>
     <div class="camfr" id="audFrame"></div>
+    <div class="nomic" id="audNoMic" hidden>🔇 בלי סאונד: המיקרופון לא מאושר. מאשרים אותו בהגדרות הדפדפן, ופותחים שוב.</div>
     <div class="slate" id="audSlate"></div>
     <div class="cambot"><button type="button" class="recbtn" id="audRec" data-act="aud-rec" aria-label="הקלטה"><span></span></button></div>
     <div class="count" id="audCount" hidden></div>
@@ -416,11 +419,12 @@ document.documentElement.dir='rtl'; document.documentElement.lang='he';
 //   {אב:זכר|נקבה}            plural for the first two characters (נקבה only when both are girls)
 //   {מקום} {למקום} {במקום}   the place of the scene
 //   {חפץ} {אירוע}            the important object and the event from the chosen topic
-const APP_VERSION = '1.24';                 // shown in the menu and in teacher mode, so you can see a tablet got the update
-const APP_DATE = '24.11.2026';
+const APP_VERSION = '1.25';                 // shown in the menu and in teacher mode, so you can see a tablet got the update
+const APP_DATE = '01.12.2026';
 const APP_URL = 'https://gzfilm.github.io/tasriton/';
 // "What's new": newest first. Add an entry here with every update.
 const CHANGES = [
+  {v:'1.25', d:'01.12.2026', items:['סאונד טוב יותר בצילום: המיקרופון מקליט את הקול כמו שהוא, בלי סינון רעשים ובלי שינויי עוצמה של שיחת טלפון','איכות סאונד ווידאו גבוהה יותר','אם המיקרופון לא מאושר, מופיעה הודעה אדומה: מצלמים בלי סאונד']},
   {v:'1.24', d:'24.11.2026', items:['בתסריט: אפשר למחוק כל שורה, גם שורה של דמות מהסיפור. לוחצים על השורה ואז "מחק את השורה" (פעמיים, כדי לא למחוק בטעות). הדמות עצמה נשארת בשאר התסריט']},
   {v:'1.23', d:'23.11.2026', items:['תמונה חדשה כששולחים את הקישור לתסריטון (בוואטסאפ ובכל מקום): הילדים המצלמים ו-G.Z aLAB','הודעת השיתוף קצרה יותר: "תסריטון: כותבים תסריט ומצלמים."']},
   {v:'1.22', d:'23.11.2026', items:['תיקון: סיפורים שנשמרו לפני העדכון כבר לא מציגים "(שלי)" בשם. הכוכבית ★ מסמנת אותם','הקרדיט בתחתית: © 2026 G.Z aLAB']},
@@ -1386,8 +1390,16 @@ async function startAudCam(){
   stopAudCam(); camMsg('');
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ camMsg(noCamText()); return; }
   const v={facingMode:{ideal:AUD.facing}, width:{ideal:1280}, height:{ideal:720}};
-  try{ AUD.stream = await navigator.mediaDevices.getUserMedia({video:v, audio:true}); }
-  catch(e){ try{ AUD.stream = await navigator.mediaDevices.getUserMedia({video:v}); } catch(e2){ camMsg(noCamText(e2)); return; } }
+  // Film sound, not a phone call: no noise suppression, echo cancelling or automatic volume.
+  // Those make actors sound muffled, cut quiet words and squash shouts.
+  const mic={echoCancellation:false, noiseSuppression:false, autoGainControl:false, channelCount:{ideal:2}, sampleRate:{ideal:48000}};
+  const gum=c=>navigator.mediaDevices.getUserMedia(c);
+  try{ AUD.stream = await gum({video:v, audio:mic}); }
+  catch(e){ try{ AUD.stream = await gum({video:v, audio:true}); }
+    catch(e1){ try{ AUD.stream = await gum({video:v}); } catch(e2){ camMsg(noCamText(e2)); return; } } }
+  const noMic = !AUD.stream.getAudioTracks().length;
+  $id('audNoMic').hidden = !noMic;
+  if(noMic) toast('שימו לב: מצלמים בלי סאונד. צריך לאשר את המיקרופון');
   const vid=$id('audVid'); vid.onloadedmetadata=fitFrame; vid.onresize=fitFrame; vid.srcObject=AUD.stream; vid.classList.toggle('mirror', AUD.facing==='user');
   vid.play().catch(()=>{});
 }
@@ -1441,8 +1453,11 @@ async function toggleRec(){
   if(AUD.mode==='scene'){ c.textContent='אקשן!'; await new Promise(r=>setTimeout(r,600)); }
   c.hidden=true;
   AUD.chunks=[]; AUD.mime=mt.m; AUD.ext=mt.ext;
-  try{ AUD.rec = mt.m ? new MediaRecorder(AUD.stream,{mimeType:mt.m}) : new MediaRecorder(AUD.stream); }
-  catch(e){ toast('לא הצלחתי להתחיל הקלטה'); return; }
+  // Ask for good quality (the tablet's default can be low); if it refuses, record with its defaults.
+  const q={audioBitsPerSecond:192000, videoBitsPerSecond:6000000}; if(mt.m) q.mimeType=mt.m;
+  try{ AUD.rec = new MediaRecorder(AUD.stream, q); }
+  catch(e){ try{ AUD.rec = mt.m ? new MediaRecorder(AUD.stream,{mimeType:mt.m}) : new MediaRecorder(AUD.stream); }
+    catch(e2){ toast('לא הצלחתי להתחיל הקלטה'); return; } }
   AUD.rec.ondataavailable = e=>{ if(e.data && e.data.size) AUD.chunks.push(e.data); };
   AUD.rec.onstop = ()=>{
     clearInterval(AUD.timer); $id('audRec').classList.remove('on'); $id('audTime').classList.remove('on');
