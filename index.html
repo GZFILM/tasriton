@@ -419,11 +419,12 @@ document.documentElement.dir='rtl'; document.documentElement.lang='he';
 //   {אב:זכר|נקבה}            plural for the first two characters (נקבה only when both are girls)
 //   {מקום} {למקום} {במקום}   the place of the scene
 //   {חפץ} {אירוע}            the important object and the event from the chosen topic
-const APP_VERSION = '1.25';                 // shown in the menu and in teacher mode, so you can see a tablet got the update
-const APP_DATE = '01.12.2026';
+const APP_VERSION = '1.26';                 // shown in the menu and in teacher mode, so you can see a tablet got the update
+const APP_DATE = '04.12.2026';
 const APP_URL = 'https://gzfilm.github.io/tasriton/';
 // "What's new": newest first. Add an entry here with every update.
 const CHANGES = [
+  {v:'1.26', d:'04.12.2026', items:['בתפריט: "מצב מורה" נקרא עכשיו "מורה · מדריך · במאי". הקוד והסיפורים נשארו כמו שהיו','בתפריט: הורדת האייקון לטלפון או לטאבלט, גם כשהאפליקציה כבר מותקנת']},
   {v:'1.25', d:'01.12.2026', items:['סאונד טוב יותר בצילום: המיקרופון מקליט את הקול כמו שהוא, בלי סינון רעשים ובלי שינויי עוצמה של שיחת טלפון','איכות סאונד ווידאו גבוהה יותר','אם המיקרופון לא מאושר, מופיעה הודעה אדומה: מצלמים בלי סאונד']},
   {v:'1.24', d:'24.11.2026', items:['בתסריט: אפשר למחוק כל שורה, גם שורה של דמות מהסיפור. לוחצים על השורה ואז "מחק את השורה" (פעמיים, כדי לא למחוק בטעות). הדמות עצמה נשארת בשאר התסריט']},
   {v:'1.23', d:'23.11.2026', items:['תמונה חדשה כששולחים את הקישור לתסריטון (בוואטסאפ ובכל מקום): הילדים המצלמים ו-G.Z aLAB','הודעת השיתוף קצרה יותר: "תסריטון: כותבים תסריט ומצלמים."']},
@@ -673,7 +674,7 @@ function decodeStory(code){
   if(!c.startsWith('TSR1.')) throw new Error('bad');
   const j=JSON.parse(b64d(c.slice(5)));
   if(!j || !Array.isArray(j.b) || !j.b.length) throw new Error('bad');
-  const st={id:'g-'+Math.random().toString(36).slice(2,9), genre:String(j.g||'סיפור'), title:String(j.t||'סיפור מהמורה'), desc:String(j.d||''),
+  const st={id:'g-'+Math.random().toString(36).slice(2,9), genre:String(j.g||'סיפור'), title:String(j.t||'סיפור שקיבלנו'), desc:String(j.d||''),
     beats:j.b.map(x=>({t:(x[0]==='act'||x[0]==='sc'||KEYS.includes(x[0]))?x[0]:'act', o:(Array.isArray(x[1])?x[1]:[]).map(String).filter(Boolean)})).filter(b=>b.o.length)};
   if(Array.isArray(j.s)&&j.s[1]) st.scene={m:'custom', ie:String(j.s[0]||'פנים'), loc:String(j.s[1]), time:String(j.s[2]||'יום')};
   return st;
@@ -763,11 +764,11 @@ function menuPanel(){
   <nav class="menu" id="mainmenu" role="menu" aria-label="תפריט">
     ${item('m-home',IC.home,'בית','ממשיכים קבוצה שכבר התחילה')}
     ${item('g-start',IC.plus,'קבוצה חדשה','בית ספר, צוות או קולנוען/ית')}
-    ${isInstalled()?'':item('m-install',IC.install,'התקנה במסך הבית','אייקון של תסריטון בטלפון או בטאבלט')}
+    ${item('m-install',IC.install,'הורדת האייקון לטלפון',isInstalled()?'כבר מותקן כאן. ככה מוסיפים למכשיר נוסף':'או לטאבלט. נפתח כמו אפליקציה')}
     ${item('m-share',IC.share,'שיתוף האפליקציה','שליחת הקישור לחברים')}
     ${item('m-news',IC.news,'מה חדש','גרסה '+APP_VERSION+' · '+APP_DATE)}
     ${item('m-update',IC.update,'בדיקת עדכונים','')}
-    ${item('mode',IC.teacher,inTeacher?'חזרה למצב תלמיד':'מצב מורה',inTeacher?'':'נכנסים עם קוד')}
+    ${item('mode',IC.teacher,inTeacher?'חזרה לכתיבה':'מורה · מדריך · במאי',inTeacher?'':'כותבים סיפורים ומנהלים קבוצות. עם קוד')}
     ${item('m-about',IC.about,'אודות ופרטיות','')}
     <div class="menufoot">עדכון אחרון: ${APP_DATE} · גרסה ${APP_VERSION}</div>
   </nav>`;
@@ -802,17 +803,17 @@ const SHARE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" 
 function installView(){
   const step = (n,html) => `<li><span class="stepn">${n}</span><span>${html}</span></li>`;
   let steps;
-  if(IS_IOS && !isIosSafari()) steps = step(1,'פותחים את הקישור הזה ב-<b>Safari</b> (המצפן הכחול). רק משם אפשר להוסיף למסך הבית.')
+  if(IS_IOS && !isInstalled() && !isIosSafari()) steps = step(1,'פותחים את הקישור הזה ב-<b>Safari</b> (המצפן הכחול). רק משם אפשר להוסיף למסך הבית.')
     + step(2,`לוחצים על כפתור השיתוף ${SHARE_ICON}.`) + step(3,'בוחרים <b>"הוסף למסך הבית"</b>, ואז <b>"הוסף"</b>.');
-  else if(IS_IOS) steps = step(1,`לוחצים על כפתור השיתוף ${SHARE_ICON}. באייפון הוא בתחתית המסך, ובאייפד למעלה ליד שורת הכתובת.`)
+  else if(IS_IOS && !isInstalled()) steps = step(1,`לוחצים על כפתור השיתוף ${SHARE_ICON}. באייפון הוא בתחתית המסך, ובאייפד למעלה ליד שורת הכתובת.`)
     + step(2,'גוללים מעט למטה ובוחרים <b>"הוסף למסך הבית"</b>.') + step(3,'השם "תסריטון" כבר כתוב. לוחצים <b>"הוסף"</b>.');
-  else if(IS_ANDROID) steps = step(1,'לוחצים על <b>שלוש הנקודות ⋮</b> למעלה בדפדפן Chrome.')
+  else if(IS_ANDROID && !isInstalled()) steps = step(1,'לוחצים על <b>שלוש הנקודות ⋮</b> למעלה בדפדפן Chrome.')
     + step(2,'בוחרים <b>"התקנת אפליקציה"</b> או <b>"הוספה למסך הבית"</b>.') + step(3,'מאשרים עם <b>"התקנה"</b>.');
   else steps = step(1,'פותחים את הכתובת בטלפון או בטאבלט:<br><b dir="ltr">'+APP_URL.replace('https://','')+'</b>')
     + step(2,'<b>אייפון ואייפד:</b> ב-Safari, כפתור השיתוף ← "הוסף למסך הבית".') + step(3,'<b>אנדרואיד:</b> ב-Chrome, שלוש הנקודות ← "התקנת אפליקציה".');
   return `<section class="panel installbox">
     <img src="icons/tasriton-192.png" width="96" height="96" alt="האייקון של תסריטון" class="appicon">
-    <h3>תסריטון במסך הבית</h3>
+    <h3>${isInstalled()?'תסריטון כבר מותקן כאן. ככה מוסיפים למכשיר נוסף':'הורדת האייקון לטלפון או לטאבלט'}</h3>
     <p class="help">ככה תסריטון נפתחת כמו אפליקציה: על כל המסך, עם האייקון של הילדים המצלמים, וגם בלי אינטרנט.</p>
     <ol class="steps">${steps}</ol>
     <p class="help">אחרי ההתקנה פותחים תמיד מהאייקון. בפתיחה הראשונה מאשרים מצלמה ומיקרופון.</p>
@@ -945,9 +946,9 @@ function stepStory(){
   return `<section style="display:flex;flex-direction:column;gap:12px"><h2 class="h2">איזה סיפור נכתוב היום?</h2>
     <p class="lead">בוחרים סיפור. אחר כך בוחרים איפה הוא קורה ומי הדמויות.</p>
     <div class="grid">${list.map(s=>`<button type="button" class="pick" data-act="story" data-id="${s.id}" aria-pressed="${S.storyId===s.id}">
-      ${s._src==='got'?'<span class="from">מהמורה</span>':s._src==='mine'?'<span class="from star" title="סיפור שכתבתי">★</span>':''}
+      ${s._src==='got'?'<span class="from">קיבלנו</span>':s._src==='mine'?'<span class="from star" title="סיפור שכתבתי">★</span>':''}
       <span class="genre">${genreIcon(s.genre)}${esc(s.genre)}</span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></button>`).join('')}</div>
-    <details class="panel"><summary style="cursor:pointer;font-weight:500">קיבלתם קוד סיפור מהמורה?</summary>
+    <details class="panel"><summary style="cursor:pointer;font-weight:500">קיבלתם קוד של סיפור?</summary>
       <div class="field" style="margin-top:10px"><label for="kidcode">הדביקו כאן את הקוד</label><textarea id="kidcode" placeholder="TSR1...."></textarea></div>
       <div class="row"><button type="button" class="btn pri small" data-act="kidimport">הוסף סיפור</button>
       ${T.importErr?`<span class="err">${esc(T.importErr)}</span>`:''}${T.importOk?`<span class="ok">${esc(T.importOk)}</span>`:''}</div>
@@ -1068,9 +1069,9 @@ const typeLabel = t => t==='sc' ? 'סצנה חדשה: מקום וזמן' : t==='
 
 function pinView(){
   const setting = view==='pinset', changing = setting && !!pinSaved;
-  return `<section class="panel pinbox"><h3>${setting?(changing?'קוד מורה חדש':'בחירת קוד מורה'):'כניסה למצב מורה'}</h3>
-    <p class="help">${setting?'בוחרים קוד של 4 ספרות. בלי הקוד אי אפשר להיכנס למצב מורה בטאבלט הזה. כדאי לבחור אותו קוד בכל הטאבלטים.':'הקלידו את קוד המורה.'}</p>
-    <div class="field"><label for="pin1">${setting?'הקוד':'קוד מורה'}</label><input type="password" id="pin1" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"></div>
+  return `<section class="panel pinbox"><h3>${setting?(changing?'קוד חדש':'בחירת קוד'):'כניסה למורה, למדריך או לבמאי'}</h3>
+    <p class="help">${setting?'בוחרים קוד של 4 ספרות. בלי הקוד אי אפשר להיכנס לכאן בטאבלט הזה. כדאי לבחור אותו קוד בכל הטאבלטים.':'הקלידו את הקוד.'}</p>
+    <div class="field"><label for="pin1">הקוד</label><input type="password" id="pin1" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"></div>
     ${setting?'<div class="field"><label for="pin2">שוב, לבדיקה</label><input type="password" id="pin2" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"></div>':''}
     ${T.pinErr?`<p class="err">${esc(T.pinErr)}</p>`:''}
     <div class="row"><button type="button" class="btn pri" data-act="${setting?'pin-set':'pin-go'}">${setting?'שמור קוד':'כניסה'}</button>
@@ -1085,27 +1086,27 @@ function pinSubmit(){
     const v2=((document.getElementById('pin2')||{}).value||'').trim();
     if(!/^\d{4,8}$/.test(v1)) T.pinErr='הקוד צריך להיות 4 ספרות לפחות.';
     else if(v1!==v2) T.pinErr='שני הקודים לא זהים. נסו שוב.';
-    else { pinSaved=pinHash(v1); store(K.pin,pinSaved); view='teacher'; T.pinErr=''; toast('קוד המורה נשמר'); }
+    else { pinSaved=pinHash(v1); store(K.pin,pinSaved); view='teacher'; T.pinErr=''; toast('הקוד נשמר'); }
   }
   render(); const el=document.getElementById('pin1'); if(el && view!=='teacher') el.focus();
 }
 function teacherView(){
   if(T.editing) return editorView();
   const myList = ownStories().filter(s=>!s.gone);
-  return `<section class="panel"><h3>מצב מורה: הסיפורים שלי</h3>
+  return `<section class="panel"><h3>מורה · מדריך · במאי: הסיפורים שלי</h3>
     <p class="help">כאן בונים סיפור לתלמידים: כותרת סצנה, ואחריה שורה אחרי שורה. לכל שורה כותבים כמה אפשרויות, והתלמידים בוחרים ביניהן או כותבים משהו משלהם.</p>
     <p class="help">גרסה ${APP_VERSION} · ${APP_DATE}</p>
-    <div class="row"><button type="button" class="btn pri" data-act="t-new">+ סיפור חדש</button><button type="button" class="btn small ghost" data-act="pin-change">שינוי קוד מורה</button></div>
+    <div class="row"><button type="button" class="btn pri" data-act="t-new">+ סיפור חדש</button><button type="button" class="btn small ghost" data-act="pin-change">שינוי הקוד</button></div>
     ${myList.length?`<div class="mylist">${myList.map(s=>`<div class="myitem"><div><b><span class="mystar" aria-hidden="true">★</span>${esc(s.title)}</b><br><span>${genreIcon(s.genre)} ${esc(s.genre)} · ${s.beats.length} שורות</span></div>
       <div class="row"><button type="button" class="btn small" data-act="t-edit" data-id="${s.id}">עריכה</button><button type="button" class="btn small" data-act="t-share" data-id="${s.id}">שליחה לתלמידים</button><button type="button" class="btn small" data-act="t-try" data-id="${s.id}">לנסות</button><button type="button" class="btn small ghost" data-act="t-rm" data-id="${s.id}">מחיקה</button></div>
       ${T.code&&T.code.id===s.id?`<div style="flex-basis:100%;display:flex;flex-direction:column;gap:8px">
-        <p class="help">שלחו לתלמידים את ${canLink?'הקישור':'הקוד'}. ${canLink?'מי שפותח את הקישור מקבל את הסיפור מיד.':'בתסריטון הם לוחצים על "קיבלתם קוד סיפור מהמורה?" ומדביקים.'}</p>
+        <p class="help">שלחו לתלמידים את ${canLink?'הקישור':'הקוד'}. ${canLink?'מי שפותח את הקישור מקבל את הסיפור מיד.':'בתסריטון הם לוחצים על "קיבלתם קוד של סיפור?" ומדביקים.'}</p>
         <div class="codebox">${esc(canLink?T.code.link:T.code.code)}</div>
         <div class="row"><button type="button" class="btn small pri" data-act="t-copycode">העתק ${canLink?'קישור':'קוד'}</button>${canLink?'<button type="button" class="btn small" data-act="t-copyraw">העתק רק את הקוד</button>':''}</div></div>`:''}
       </div>`).join('')}</div>`:`<div class="empty">עוד אין סיפורים משלך. אפשר להתחיל מאפס, או לשכפל אחד מהמוכנים ולשנות אותו.</div>`}
   </section>
   <section class="panel"><h3>הקבוצות בטאבלט הזה</h3>
-    <p class="help">כל קבוצה שומרת כאן את התסריט שלה. רק במצב מורה אפשר למחוק קבוצה.</p>
+    <p class="help">כל קבוצה שומרת כאן את התסריט שלה. רק כאן אפשר למחוק קבוצה.</p>
     ${groups.length?`<div class="mylist">${[...groups].sort((a,b)=>b.updated-a.updated).map(g=>`<div class="myitem"><div><b>${esc(g.team)}</b><br><span>${esc(groupWhere(g)||'')}${groupWhere(g)?' · ':''}${esc(g.state&&g.state.title||'עוד אין תסריט')} · ${fmtDate(g.updated)}</span></div>
       <div class="row"><span>אודישנים: ${(g.state&&g.state.auds)||0} מתוך ${audLimit(g.state||{})}</span><button type="button" class="btn small" data-act="g-more" data-id="${g.id}">+1 אודישן</button><button type="button" class="btn small" data-act="g-del" data-id="${g.id}">מחק</button></div></div>`).join('')}</div>`:'<div class="empty">אין עדיין קבוצות בטאבלט הזה.</div>'}
   </section>
@@ -1310,7 +1311,7 @@ document.addEventListener('click', e=>{
     T.code={id:s.id, code, link: location.origin+location.pathname+'#story='+code}; render(); return; }
   if(a==='t-copycode'){ copy(canLink?T.code.link:T.code.code, canLink?'הקישור הועתק':'הקוד הועתק'); return; }
   if(a==='t-copyraw'){ copy(T.code.code,'הקוד הועתק'); return; }
-  if(a==='t-try'){ if(!curGroup()){ const g={id:'grp-'+Date.now().toString(36), school:'', cls:'', team:'ניסיון מורה', created:Date.now(), updated:Date.now(), state:freshState()}; groups.push(g); curId=g.id; store(K.cur,curId); S=g.state; }
+  if(a==='t-try'){ if(!curGroup()){ const g={id:'grp-'+Date.now().toString(36), school:'', cls:'', team:'ניסיון', created:Date.now(), updated:Date.now(), state:freshState()}; groups.push(g); curId=g.id; store(K.cur,curId); S=g.state; }
     view='kid'; startStory(b.dataset.id); S.step=2; save(); render(); scrollTo(0,0); return; }
 });
 document.addEventListener('input', e=>{
@@ -1513,7 +1514,7 @@ document.addEventListener('keydown', e=>{ if($id('aud').hidden || e.target.tagNa
 function bootFromHash(){
   const h=location.hash||'';
   if(h.startsWith('#story=')){
-    try{ const st=receive(h); if(curGroup()){ view='kid'; startStory(st.id); S.step=2; save(); } toast('קיבלתם סיפור מהמורה: '+st.title); }
+    try{ const st=receive(h); if(curGroup()){ view='kid'; startStory(st.id); S.step=2; save(); } toast('קיבלתם סיפור: '+st.title); }
     catch(e){ toast('הקישור לסיפור לא תקין'); }
     try{ history.replaceState(null,'',location.pathname); }catch(e){}
   }
