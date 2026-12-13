@@ -7,8 +7,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#EEF0F7",
-  "theme_color": "#1D1B38",
+  "background_color": "#E4DDFF",
+  "theme_color": "#17132B",
   "icons": [
     {
       "src": "icons/tasriton-192.png",
