@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html data-theme="light" lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -367,6 +367,93 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion: reduce){ .sp-logo,.kids *{animation:none!important;opacity:1} }
 
 </style>
+<style id="fun">
+/* ===== 1.27: sticker look. Thick ink outline, hard shadow, lilac paper, clapperboard stripes. ===== */
+@font-face{font-family:'Rubik Fat';font-weight:400 900;font-display:swap;src:url(fonts/rubik-hebrew-4.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Rubik Fat';font-weight:400 900;font-display:swap;src:url(fonts/rubik-latin-5.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F}
+:root,:root[data-theme="light"]{--bg:#E4DDFF;--ink:#17132B;--muted:#544E75;--line:#17132B;--field:#F5F2FF;--accent:#FFB930;--accent-ink:#17132B;
+  --violet:#6B4EFF;--lime:#C8F04B;--display:'Rubik Fat','Rubik',Arial,sans-serif;--ui:'Rubik Fat','Rubik',Arial,sans-serif;
+  --sh:4px 4px 0 var(--ink);--sh2:3px 3px 0 var(--ink);--stripes:repeating-linear-gradient(-60deg,var(--ink) 0 22px,#fff 22px 44px)}
+html{background:var(--bg)}
+body{background:var(--bg);overflow-x:clip}
+body::before{content:"";display:block;height:16px;background:var(--stripes);border-bottom:3px solid var(--ink)}
+.logo h1{font-weight:900;font-size:28px;letter-spacing:-.01em}.h2{font-weight:900;font-size:clamp(27px,5vw,36px)}
+.lead{font-size:16.5px;font-weight:500}
+.clap{box-shadow:none}
+.btn,.menubtn{border:3px solid var(--ink);border-radius:16px;font-weight:800;box-shadow:var(--sh2);transition:transform .06s,box-shadow .06s;color:var(--ink)}
+.btn:active,.menubtn:active,.pick:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.pri{border-color:var(--ink);font-weight:900;box-shadow:var(--sh)}
+.btn.ghost{background:#fff}.btn.small{border-width:2.5px;border-radius:12px;box-shadow:2px 2px 0 var(--ink);min-height:42px}
+.btn.big{font-size:22px;border-radius:20px;min-height:64px}
+.finish.action .btn.pri{border-color:var(--ink)}
+.menu{border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink)}.menu b{font-weight:800}.menu [role=menuitem] svg{color:var(--violet)}
+.menufoot{border-top-width:2px}
+.panel,.grpbar,.teacher-note,.newver,.finish{border:3px solid var(--ink);border-radius:20px;box-shadow:var(--sh)}
+.grpbar{box-shadow:var(--sh2)}.finish.done{border:3px solid var(--ink);box-shadow:var(--sh);background:var(--lime)}.finish.done .hint{color:var(--ink)}.finish.action{background:#fff}
+.finish h3{font-weight:900}.audmeter span{border:3px solid var(--ink)}
+.track button{border:3px solid var(--ink);border-radius:14px;font-weight:800;color:var(--ink);box-shadow:2px 2px 0 var(--ink);font-size:15px}
+.track b{border:2px solid var(--ink)}.track button[aria-current="step"]{background:var(--accent);font-weight:900}.track button[aria-current="step"] b{background:#fff}
+.track button.done{background:var(--violet);color:#fff}.track button.done b{background:#fff;color:var(--ink)}
+.track button:disabled{opacity:1;background:transparent;box-shadow:none;border-style:dashed;color:var(--muted)}
+.jn{font-weight:700;border:2px dashed var(--muted)}.jn.past{border-color:var(--ink)}.jn.now{border-color:var(--ink);box-shadow:2px 2px 0 var(--ink);font-weight:900;animation:none}.jn.star.next{border-color:var(--ink);background:#fff}
+.pick{border:3px solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:16px;transition:transform .06s,box-shadow .06s}
+.pick h3{font-weight:900;font-size:21px;line-height:1.2}.pick p{font-size:15px;font-weight:500}.pick:hover{border-color:var(--ink);background:#FFFBEF}
+.pick[aria-pressed="true"]{background:var(--accent);box-shadow:var(--sh)}.pick[aria-pressed="true"] p,.pick[aria-pressed="true"] .slug{color:var(--ink)}
+.genre{border:2px solid var(--ink);font-weight:800;background:#fff;padding:3px 12px 3px 8px}
+.grid>.pick:nth-child(5n+1) .genre{background:#FFD9D3}.grid>.pick:nth-child(5n+2) .genre{background:#C9F2E9}.grid>.pick:nth-child(5n+3) .genre{background:#DDD3FF}.grid>.pick:nth-child(5n+4) .genre{background:#FFE7B0}.grid>.pick:nth-child(5n+5) .genre{background:#D5E8FF}
+.from{border:2px solid var(--ink);font-weight:800}
+.char{border:3px solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:0 0 16px;overflow:hidden}
+.char>*{margin-inline:16px}.char h3{margin:0;padding:10px 16px;background:var(--c);color:#fff;font-weight:900;font-size:18px;border-bottom:3px solid var(--ink)}
+.char .dot{background:#fff;border:2px solid var(--ink)}.char .rm{border:2px solid var(--ink);font-weight:700;color:var(--ink)}
+.char input[type=text],.meta input,.field input,.field textarea,.field select{border:2.5px solid var(--ink);border-radius:13px}
+.char input[type=text]{font-weight:900;width:calc(100% - 32px)}
+.seg{border:2.5px solid var(--ink);border-radius:13px}.seg button{font-weight:800}.chip{border:2px solid var(--ink);font-weight:700}
+.addchar{border:3px dashed var(--ink);border-radius:22px;color:var(--ink);font-weight:900;font-size:20px;background:rgba(255,255,255,.45)}
+.addchar::before{content:"+";display:grid;place-items:center;width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:var(--lime);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:30px;line-height:1}
+.meta label{font-weight:700;color:var(--ink)}
+.page{border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding-top:58px;position:relative}
+.page::before{content:"";position:absolute;inset:0 0 auto 0;height:26px;background:var(--stripes);border-bottom:3px solid var(--ink);border-radius:16px 16px 0 0}
+.ln .pen,.slugline .pen{border:1.5px solid #b9b3cf;font-weight:700;color:#544E75}
+.ln .who{font-family:var(--ui);font-size:15px;font-weight:800;width:max-content;max-width:90%;margin:0 auto 3px;padding:1px 14px;border-radius:99px;border:2px solid var(--ink);background:var(--c);color:#fff!important;letter-spacing:0}
+.ln.open{background:#FFF1CC}.opts,.sceneed{border:2.5px solid var(--ink);border-radius:16px;background:#FFF8E6}.opt{border:2px solid var(--ink);border-radius:12px}
+.opt[aria-pressed="true"]{background:var(--accent);border-color:var(--ink);box-shadow:none;font-weight:700}
+.opts textarea,.sceneed input{border:2px solid var(--ink);border-radius:12px}.who-pick button{border:2px solid var(--ink);font-weight:700}
+.add button{font-weight:700;font-size:13px;line-height:24px;border-width:1.5px;color:#544E75;opacity:1}
+.beat,.myitem,.rel,.empty{border-radius:14px}.myitem,.rel{border:2px solid var(--ink)}
+.copy{border-top:0}
+
+/* home: a clapperboard sticker */
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:14px 0 6px}
+.slateart{position:relative;width:min(470px,86%);margin:34px 0 18px;transform:rotate(-2.5deg)}
+.slateart .arm{height:50px;background:var(--stripes);border:5px solid var(--ink);border-radius:14px;transform-origin:100% 100%;transform:rotate(9deg);margin-bottom:3px;animation:armclap 1s cubic-bezier(.3,1.5,.5,1) both .2s}
+.slateart .board{background:var(--violet);color:#fff;border:5px solid var(--ink);border-radius:14px 14px 30px 30px;box-shadow:9px 9px 0 var(--ink);padding:20px 16px 18px}
+.slateart .board b{display:block;font:900 clamp(56px,13vw,104px)/1 var(--display);letter-spacing:-.03em}
+.slateart .board span{display:flex;justify-content:center;gap:10px;margin-top:14px;font-weight:800;font-size:15px}
+.slateart .board i{font-style:normal;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:2px 12px}
+.stk{position:absolute;display:grid;place-items:center;width:64px;height:58px;border:4px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);font-size:28px;background:var(--k);z-index:2}
+.s1{--k:var(--accent);top:30px;right:2%;rotate:8deg}.s2{--k:#FF8FB6;top:54px;left:1%;rotate:-10deg}.s3{--k:var(--lime);bottom:112px;right:0;rotate:-8deg}.s4{--k:#7CD0FF;bottom:104px;left:2%;rotate:9deg}
+@media (max-width:560px){.stk{width:48px;height:44px;font-size:21px;border-width:3px;border-radius:15px}.s3,.s4{bottom:auto;top:208px}}
+@keyframes armclap{0%{transform:rotate(22deg)}55%{transform:rotate(0)}100%{transform:rotate(9deg)}}
+@media (prefers-reduced-motion:no-preference){.stk{animation:bob 3.6s ease-in-out infinite}.s2{animation-delay:.6s}.s3{animation-delay:1.1s}.s4{animation-delay:1.7s}}
+@keyframes bob{50%{translate:0 -8px}}
+
+/* who is in the script: a chip per character, and an easy way in for one who has no lines yet */
+.cast{display:flex;flex-direction:column;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:var(--sh);padding:14px}
+.cast h3{font-weight:900;font-size:18px}
+.castrow{display:flex;flex-wrap:wrap;gap:10px}
+.cchip{display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--ink);border-radius:99px;background:#fff;padding:5px 6px 5px 12px;font-weight:800;font-size:16px;min-height:44px}
+.cchip .n{min-width:28px;text-align:center;border-radius:99px;background:var(--c);color:#fff;padding:2px 9px;font-size:14px}
+.cchip[aria-pressed="true"]{background:var(--accent)}
+.newchar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:3px solid var(--ink);border-radius:16px;background:color-mix(in srgb,var(--c) 20%,#fff);padding:12px}
+.newchar p{flex:1;min-width:180px;font-size:16px;font-weight:500;line-height:1.35}.newchar p b{display:block;font-weight:900;font-size:19px}
+.newchar .btn{background:var(--c);color:#fff;font-weight:900}
+.placebar{position:sticky;top:10px;z-index:12;display:flex;align-items:center;gap:12px;background:var(--c);color:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:var(--sh);padding:10px 14px;font-weight:800;font-size:17px}
+.placebar span{flex:1}
+.page .add.here{margin:5px 0}.add.here button{font:800 16px/1.2 var(--ui);color:#fff;background:var(--c);border:2.5px solid var(--ink);border-radius:99px;box-shadow:2px 2px 0 var(--ink);padding:9px 20px;opacity:1}
+.add.here button:hover{color:#fff}
+.notyet{font-size:14.5px;font-weight:700;background:#FFF1CC;border:2px solid var(--ink);border-radius:12px;padding:7px 11px;line-height:1.4}
+</style>
+
 
 <div id="splash" aria-hidden="true">
 <div class="sp-in">
@@ -889,7 +976,8 @@ function groupBar(){
 function groupsView(){
   const list=[...groups].sort((a,b)=>b.updated-a.updated);
   return `<section style="display:flex;flex-direction:column;gap:12px">
-    <div class="panel welcome">${KIDS('clap live')}<h2 class="h2">ברוכים הבאים לתסריטון</h2>
+    <div class="hero"><span class="stk s1" aria-hidden="true">✏️</span><span class="stk s2" aria-hidden="true">🎭</span><span class="stk s3" aria-hidden="true">🎥</span><span class="stk s4" aria-hidden="true">🎬</span>
+      <div class="slateart"><div class="arm"></div><h2 class="board" style="margin:0"><b>תסריטון</b><span aria-hidden="true"><i>סצנה 1</i><i>טייק 1</i></span></h2></div>
       <p class="lead">כותבים תסריט מתבנית, עורכים אותו, עושים אודישנים ויוצאים לצלם.</p>
       <div class="row" style="justify-content:center"><button type="button" class="btn pri big" data-act="g-start">+ קבוצה חדשה</button></div></div>
     ${list.length?`<h2 class="h2">ממשיכים מאיפה שעצרנו</h2>
@@ -982,14 +1070,31 @@ function charCard(i, need){
     <label class="hint" for="name-${i}">איך קוראים לדמות?</label>
     <input type="text" id="name-${i}" data-in="name" data-i="${i}" value="${esc(c.name)}" maxlength="18" autocomplete="off" placeholder="שם">
     <div class="seg" role="group" aria-label="בן או בת"><button type="button" data-act="gender" data-i="${i}" data-g="m" aria-pressed="${c.g==='m'}">בן</button><button type="button" data-act="gender" data-i="${i}" data-g="f" aria-pressed="${c.g==='f'}">בת</button></div>
-    <div class="chips">${pool.map(n=>`<button type="button" class="chip" data-act="pickname" data-i="${i}" data-n="${n}">${n}</button>`).join('')}</div></div>`;
+    <div class="chips">${pool.map(n=>`<button type="button" class="chip" data-act="pickname" data-i="${i}" data-n="${n}">${n}</button>`).join('')}</div>
+    ${S.lines && !linesOf(i) ? `<p class="notyet">${c.g==='f'?'היא עוד לא מדברת בתסריט. בשלב הבא בוחרים איפה היא נכנסת.':'הוא עוד לא מדבר בתסריט. בשלב הבא בוחרים איפה הוא נכנס.'}</p>`:''}</div>`;
 }
+// How many lines a character has, and the block that lets kids put a new character into the script.
+const linesOf = k => (S.lines||[]).filter(L=>L.t===KEYS[k]).length;
+const NEWLINES = L => [`רגע, רגע! מה קורה פה?`, `חכו לי! אני ${'{'+L+':בא|באה}'} איתכם!`, `אני ${'{'+L+':יודע|יודעת}'} משהו שאתם לא יודעים.`];
+function castBlock(){
+  if(T.place!=null && !S.chars[T.place]) T.place=null;
+  if(T.place!=null) return `<div class="placebar c${T.place}" role="status"><span>איפה ${esc(charName(S.chars,T.place))} ${S.chars[T.place].g==='f'?'מדברת':'מדבר'}? לוחצים על המקום בתסריט 👇</span><button type="button" class="btn small" data-act="place-x">ביטול</button></div>`;
+  const silent=S.chars.map((c,k)=>k).filter(k=>!linesOf(k));
+  return `<div class="cast"><h3>מי בתסריט?</h3>
+    <div class="castrow">${S.chars.map((c,k)=>linesOf(k)?`<button type="button" class="cchip c${k}" data-act="place" data-k="${k}" aria-label="עוד שורה ל${esc(charName(S.chars,k))}">${esc(charName(S.chars,k))}<span class="n">${linesOf(k)===1?'שורה אחת':linesOf(k)+' שורות'}</span></button>`:'').join('')}</div>
+    ${silent.map(k=>{ const f=S.chars[k].g==='f'; return `<div class="newchar c${k}"><p><b>${esc(charName(S.chars,k))} עוד לא בתסריט!</b>${f?'היא מחכה שתתנו לה שורה.':'הוא מחכה שתתנו לו שורה.'}</p><button type="button" class="btn" data-act="place" data-k="${k}">${f?'להכניס אותה':'להכניס אותו'}</button></div>`; }).join('')}
+    <p class="hint">לוחצים על שם כדי להוסיף לדמות עוד שורה.</p></div>`;
+}
+// the "+ line" button between lines; while placing a character it becomes a big "here" button
+const addBtn = i => T.place!=null
+  ? `<div class="add here c${T.place}"><button type="button" data-act="place-at" data-i="${i}">+ ${esc(charName(S.chars,T.place))} כאן</button></div>`
+  : `<div class="add"><button type="button" data-act="addline" data-i="${i}" aria-label="${i<0?'הוסף שורה בהתחלה':'הוסף שורה אחרי שורה '+(i+1)}">+ שורה</button></div>`;
 function stepChars(){
   const need=charsNeeded(story());
   return `<section style="display:flex;flex-direction:column;gap:12px"><h2 class="h2">מי בסיפור?</h2>
     <p class="lead">בוחרים שם לכל דמות, ובן או בת כדי שהמשפטים יתאימו. אפשר להוסיף עוד דמויות ולתת להן שורות משלהן.</p>
     <div class="chars">${S.chars.map((_,i)=>charCard(i,need)).join('')}
-      ${S.chars.length<6?`<button type="button" class="addchar" data-act="addchar">+ עוד דמות</button>`:''}</div>
+      ${S.chars.length<6?`<button type="button" class="addchar" data-act="addchar">עוד דמות</button>`:''}</div>
     <div class="nav"><button type="button" class="btn ghost" data-act="go" data-k="2">חזרה</button><button type="button" class="btn pri" data-act="go" data-k="4">לכתוב את התסריט</button></div></section>`;
 }
 function sceneEditor(){
@@ -1037,12 +1142,12 @@ function stepScript(){
     if(L.t==='sc'){ sn++;
       return `<button type="button" class="slugline" data-act="line" data-i="${i}" aria-expanded="${openLine===i}"><span class="pen">לשנות</span>סצנה ${sn}. ${esc(t)}</button>
       ${openLine===i?optsPanel(L,i):''}
-      <div class="add"><button type="button" data-act="addline" data-i="${i}" aria-label="הוסף שורה אחרי שורה ${i+1}">+ שורה</button></div>`; }
+      ${addBtn(i)}`; }
     const body = L.t==='act' ? `<span class="say">${esc(t)||'<i>(שורה ריקה)</i>'}</span>`
       : `<span class="who">${esc(charName(S.chars,k))}</span><span class="say">${esc(t)||'<i>(שורה ריקה)</i>'}</span>`;
     return `<button type="button" class="ln ${cls} ${openLine===i?'open':''} ${custom?'custom':''}" data-act="line" data-i="${i}" aria-expanded="${openLine===i}"><span class="pen">${custom?'כתבתי בעצמי':'לשנות'}</span>${body}</button>
       ${openLine===i?optsPanel(L,i):''}
-      <div class="add"><button type="button" data-act="addline" data-i="${i}" aria-label="הוסף שורה אחרי שורה ${i+1}">+ שורה</button></div>`;
+      ${addBtn(i)}`;
   }).join('');
   return `<section style="display:flex;flex-direction:column;gap:12px"><h2 class="h2">${esc(st.title)}</h2>
     <p class="lead">לוחצים על כל שורה בתסריט ובוחרים מה יקרה, או כותבים בעצמכם. גם את כותרת הסצנה אפשר לשנות.</p>
@@ -1050,11 +1155,12 @@ function stepScript(){
     <div class="meta"><label for="title">שם הסרט<input type="text" id="title" data-in="title" value="${esc(S.title)}" maxlength="40"></label>
       <label for="authors">כתבו<input type="text" id="authors" data-in="authors" value="${esc(S.authors)}" placeholder="השמות שלכם" maxlength="60"></label></div>
     <div class="tools"><button type="button" class="btn small" data-act="shuffle">הפתיעו אותי</button><button type="button" class="btn small" data-act="copy">העתק תסריט</button><button type="button" class="btn small" data-act="file">שמור כקובץ</button><button type="button" class="btn small ghost" data-act="reset">להתחיל מחדש</button></div>
+    ${castBlock()}
     <article class="page" aria-label="התסריט">
       <div class="ptitle">${esc(S.title||st.title)}</div><div class="pby">${S.authors?'כתבו: '+esc(S.authors):'&nbsp;'}</div>
       <button type="button" class="slugline" data-act="scene" aria-expanded="${openLine==='scene'}"><span class="pen">לשנות</span>סצנה 1. ${esc(scene().slug)}</button>
       ${openLine==='scene'?sceneEditor():''}
-      <div class="add"><button type="button" data-act="addline" data-i="-1">+ שורה</button></div>
+      ${addBtn(-1)}
       ${rows}
       <div class="fin">סוף</div>
     </article>
@@ -1225,7 +1331,7 @@ document.addEventListener('click', e=>{
   if(a==='pin-change'){ view='pinset'; T.pinErr=''; render(); scrollTo(0,0); return; }
   if(a==='pin-cancel'){ view='teacher'; T.pinErr=''; render(); return; }
   if(a==='g-switch'){ save(); curId=null; store(K.cur,null); view='groups'; T.groupErr=''; render(); scrollTo(0,0); return; }
-  if(a==='g-open'){ const g=groups.find(x=>x.id===b.dataset.id); if(!g) return; curId=g.id; store(K.cur,curId); S=g.state; openLine=-1;
+  if(a==='g-open'){ const g=groups.find(x=>x.id===b.dataset.id); if(!g) return; curId=g.id; store(K.cur,curId); S=g.state; openLine=-1; T.place=null;
     if(S.storyId && !storyById(S.storyId)){ S.storyId=null; S.step=1; S.lines=null; }
     view='kid'; render(); scrollTo(0,0); toast('ממשיכים: '+g.team); return; }
   if(a==='g-start'){ T.menu=false; T.editing=null; save(); curId=null; store(K.cur,null); T.gkind=null; T.groupErr=''; view='newgroup'; render(); scrollTo(0,0); return; }
@@ -1241,7 +1347,7 @@ document.addEventListener('click', e=>{
   if(a==='g-more'){ const g=groups.find(x=>x.id===b.dataset.id); if(!g) return; g.state.audExtra=(g.state.audExtra||0)+1; store(K.groups,groups); render(); toast('נוסף אודישן ל'+g.team); return; }
   if(a==='g-del'){ if(!b.dataset.sure){ b.dataset.sure='1'; b.textContent='בטוח? לחץ שוב'; return; }
     groups=groups.filter(x=>x.id!==b.dataset.id); store(K.groups,groups); if(curId===b.dataset.id){ curId=null; store(K.cur,null); S=freshState(); } render(); toast('הקבוצה נמחקה'); return; }
-  if(a==='go'){ const k=+b.dataset.k; if(k>1 && !S.storyId) return; S.step=k; openLine=-1; if(k>=3) ensureChars(); save(); render(); scrollTo(0,0); return; }
+  if(a==='go'){ const k=+b.dataset.k; if(k>1 && !S.storyId) return; S.step=k; openLine=-1; T.place=null; if(k>=3) ensureChars(); save(); render(); scrollTo(0,0); return; }
   if(a==='story'){ startStory(b.dataset.id); S.step=2; save(); render(); scrollTo(0,0); return; }
   if(a==='start'){ if(S.start!==b.dataset.id){ startStory(S.storyId, b.dataset.id); } render(); return; }
   if(a==='topic'){ S.topic=b.dataset.id; S.scene=null; save(); render(); return; }
@@ -1256,6 +1362,10 @@ document.addEventListener('click', e=>{
   if(a==='close'){ openLine=-1; render(); return; }
   if(a==='choose'){ S.lines[i].pick=+b.dataset.j; save(); render(); return; }
   if(a==='settype'){ S.lines[i].t=b.dataset.t; save(); render(); return; }
+  if(a==='place'){ T.place=+b.dataset.k; openLine=-1; render(); const p=document.querySelector('.placebar'); if(p) p.scrollIntoView({block:'start',behavior:'smooth'}); return; }
+  if(a==='place-x'){ T.place=null; render(); return; }
+  if(a==='place-at'){ const k=T.place, at=i+1; S.lines.splice(at,0,{t:KEYS[k],opts:NEWLINES(LETTERS[k]),pick:0,custom:''}); T.place=null; openLine=at; save(); render();
+    const el=document.querySelector(`.ln[data-i="${at}"]`); if(el) el.scrollIntoView({block:'center',behavior:'smooth'}); toast(charName(S.chars,k)+' בתסריט! בחרו משפט או כתבו בעצמכם'); return; }
   if(a==='addline'){ const at=i+1, prev=S.lines[i]; const t = prev&&prev.t==='A'?'B':'A'; S.lines.splice(at,0,{t,opts:[],pick:-1,custom:''}); openLine=at; save(); render();
     setTimeout(()=>{ const el=document.getElementById('custom-'+at); if(el) el.focus(); },0); return; }
   if(a==='delline'){ const L=S.lines[i]; if(!L) return;
